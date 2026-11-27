@@ -352,12 +352,9 @@
      
         <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
                 GitHub
-        /a>
+                
         <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
                 Releases
         </a>
 
-    </div>
-
-</body>
-</html>
+    
