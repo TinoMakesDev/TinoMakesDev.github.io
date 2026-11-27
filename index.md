@@ -263,12 +263,14 @@
 
     <footer>
         <div class="container">
-            <div class="footer-links">
-                <a href="https://github.com/TinoMakesDev" target="_blank">GitHub</a>
-                <a href="https://tinomakesdev.github.io/redirect.html?dest=telegram&source=website">Telegram</a>
-                <a href="https://tinomakesdev.github.io/redirect.html?dest=donate&source=website">❤️ Support Project</a>
-                <a href="https://app.lava.top/tinomakesdev?tabId=subscriptions" target="_blank">Commercial License</a>
-            </div>
+        
+           <div class="footer-links">
+    <a href="https://github.com/TinoMakesDev" target="_blank">Github</a>
+    <a href="https://tinomakesdev.github.io/redirect.html?dest=telegram&source=website&utm_source=website&utm_medium=site" target="_blank">Telegram</a>
+    <a href="https://tinomakesdev.github.io/redirect.html?dest=donate&source=website&utm_source=website&utm_medium=site" target="_blank">❤️ Support Project</a>
+    <a href="https://tinomakesdev.github.io/redirect.html?dest=subscribe&source=website&utm_source=website&utm_medium=site" target="_blank">Commercial License</a>
+          </div>
+            
             <div>&copy; 2026 TinoMakesDev. All rights reserved.</div>
         </div>
     </footer>
