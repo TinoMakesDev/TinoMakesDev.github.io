@@ -349,8 +349,12 @@
         <p><strong>Memory Calendar</strong> is an excellent example of how a focused tool can solve a specific problem (organizing photos by date) far better than bloated all-in-one suites.</p>
         <p>If you value privacy, are tired of cloud subscriptions, and want a convenient way to browse your family photo archive—neatly sorted and organized—give this project a try.</p>
 
-        <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn">
-            Download on GitHub
+     
+        <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
+                GitHub
+        /a>
+        <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
+                Releases
         </a>
 
     </div>
