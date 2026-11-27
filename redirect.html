@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
+    <title></title>
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3D6N3Z0RWP"></script>
@@ -11,34 +11,21 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-3D6N3Z0RWP');
+        
+        // ВАЖНО: send_page_view: false отключает автоматический подсчет просмотра этой страницы
+        gtag('config', 'G-3D6N3Z0RWP', { 'send_page_view': false });
     </script>
 
     <style>
-        /* Set a white background to avoid sharp color flashes */
-        body {
-            background-color: #ffffff;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: sans-serif;
-            color: #a0a0a0;
-            font-size: 14px;
-        }
+        body { display: none; background-color: #ffffff; }
     </style>
 </head>
 <body>
-    <span>Redirecting...</span>
-
     <script>
-        // 1. Get parameters from the URL
         const urlParams = new URLSearchParams(window.location.search);
-        const dest = urlParams.get('dest');     // Destination (telegram, donate, subscribe)
-        const source = urlParams.get('source'); // Source (cardmanager, memorycalendar, website)
+        const dest = urlParams.get('dest');     
+        const source = urlParams.get('source'); 
 
-        // 2. Dictionary with target URLs
         const destinations = {
             'telegram': 'https://t.me/+lgzAbsvkPi9lYjIy',
             'donate': 'https://app.lava.top/tinomakesdev?tabId=donate',
@@ -48,26 +35,20 @@
         const targetUrl = destinations[dest];
 
         if (targetUrl) {
-            // 3. Add UTM parameters to the final URL (in case Lava.top or Telegram reads them)
+            // Добавляем UTM-метки к конечной ссылке
             const finalUrl = new URL(targetUrl);
             finalUrl.searchParams.set('utm_source', source || 'unknown');
             finalUrl.searchParams.set('utm_medium', 'redirect');
 
-            // 4. Send event to Google Analytics
+            // Отправляем событие клика
             gtag('event', 'outbound_click', {
                 'destination': dest,
                 'traffic_source': source
             });
 
-            // 5. Wait 150ms (to ensure data is sent to GA) and redirect
-            setTimeout(function() {
-                // location.replace replaces the current page in history, 
-                // so the user doesn't return to redirect.html when pressing "Back"
-                window.location.replace(finalUrl.toString());
-            }, 150);
-
+            // Мгновенный редирект
+            window.location.replace(finalUrl.toString());
         } else {
-            // If parameters are missing or invalid — redirect to the homepage
             window.location.replace('/');
         }
     </script>
