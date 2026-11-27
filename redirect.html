@@ -12,11 +12,12 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         
-        // Отключаем автоматический подсчет просмотра этой страницы
+        // Disable automatic page view tracking for this redirect page
         gtag('config', 'G-3D6N3Z0RWP', { 'send_page_view': false });
     </script>
 
     <style>
+        /* Hide the page to make the redirect invisible to the user */
         body { display: none; background-color: #ffffff; }
     </style>
 </head>
@@ -26,7 +27,7 @@
         const dest = urlParams.get('dest');     
         const source = urlParams.get('source'); 
 
-        // Читаем UTM-метки из ссылки
+        // Extract UTM parameters from the URL
         const utmSource = urlParams.get('utm_source');
         const utmMedium = urlParams.get('utm_medium');
         const utmCampaign = urlParams.get('utm_campaign');
@@ -43,13 +44,13 @@
         if (targetUrl) {
             const finalUrl = new URL(targetUrl);
 
-            // Пробрасываем UTM-метки в конечную ссылку (для Lava.top / Telegram)
+            // Pass UTM parameters to the final destination URL
             if (utmSource) finalUrl.searchParams.set('utm_source', utmSource);
             if (utmMedium) finalUrl.searchParams.set('utm_medium', utmMedium);
             if (utmCampaign) finalUrl.searchParams.set('utm_campaign', utmCampaign);
             if (utmContent) finalUrl.searchParams.set('utm_content', utmContent);
 
-            // Отправляем событие клика со всеми параметрами в Google Analytics
+            // Send outbound_click event with all parameters to Google Analytics
             gtag('event', 'outbound_click', {
                 'destination': dest,
                 'traffic_source': source,
@@ -59,10 +60,10 @@
                 'utm_content': utmContent
             });
 
-            // Мгновенный редирект
+            // Instant redirect
             window.location.replace(finalUrl.toString());
         } else {
-            // Если параметры не переданы — кидаем на главную
+            // Fallback to homepage if no valid destination is provided
             window.location.replace('/');
         }
     </script>
