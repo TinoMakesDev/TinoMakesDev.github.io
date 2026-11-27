@@ -243,7 +243,10 @@
                 </p>
                 <div class="app-actions">
                     <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
-                        Download on GitHub
+                        GitHub
+                    </a>
+                    <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
+                        Releases
                     </a>
                     <a href="./memory-calendar.html" class="btn btn-secondary">
                         Read Article
