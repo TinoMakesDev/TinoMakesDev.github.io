@@ -235,6 +235,16 @@
             <div class="caption">Click on any image to view it in full size</div>
         </div>
 
+
+              
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; margin-top: 20px;">
+            <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" style="margin-top: 0;">GitHub</a>
+            <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" style="margin-top: 0;">Releases</a>
+        </div>
+
+
+        
+
         <p>Every one of us has that folder—the "Photos" folder that starts organized and quickly turns into a chaotic dumping ground of screenshots, camera uploads, and saved images. Cloud services offer solutions, but they often come with subscription fees, compressed quality, and legitimate privacy concerns.</p>
 
         <p>If you are looking for a <strong>free photo organizer</strong> or a fast <strong>photo viewer for Windows</strong> that can handle large libraries, <strong>Memory Calendar</strong> is worth your attention. It is a local desktop application that transforms your file chaos into a clean, navigable calendar.</p>
@@ -350,12 +360,9 @@
         <p>If you value privacy, are tired of cloud subscriptions, and want a convenient way to browse your family photo archive—neatly sorted and organized—give this project a try.</p>
 
      
-        <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
-                GitHub
-                
-                
-        <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
-                Releases
-        </a>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px;">
+            <a href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" class="btn btn-primary" style="margin-top: 0;">GitHub</a>
+            <a href="https://github.com/TinoMakesDev/memory-calendar/releases" target="_blank" class="btn btn-primary" style="margin-top: 0;">Releases</a>
+        </div>
 
     
