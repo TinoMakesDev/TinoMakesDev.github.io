@@ -277,7 +277,7 @@
                         GitHub
                     </a>
 
-            <div class="app-actions">
+            
                     <a href="https://tinomakesdev.github.io/familyTree/index.html" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
                         Launch the App
                     </a>
