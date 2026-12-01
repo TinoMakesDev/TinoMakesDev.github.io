@@ -273,7 +273,7 @@
                     A private, offline, single-file web app for building a family tree and polaroid-style photo albums. Your data never leaves your computer. No install, no account, no tracking.
                 </p>
                 <div class="app-actions">
-                    <a href="https://tinomakesdev.github.io/familyTree/index.html" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
+                    <a href="https://github.com/TinoMakesDev/familyTree" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
                         GitHub
                     </a>
 
