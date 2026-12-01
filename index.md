@@ -254,6 +254,48 @@
                 </div>
             </div>
 
+
+
+
+
+
+
+
+
+            <!-- Family Tree -->
+            <div class="app-card" onclick="window.location.href='./family-tree.html';">
+                <div class="app-header">
+                    <!--screen-->
+                    <img src="https://tinomakesdev.github.io/familyTree/images/01-tree-canvas.png" alt="Family Tree Icon" class="app-icon-img">
+                    <h2 class="app-title">Family Tree & Album Builder</h2>
+                </div>
+                <p class="app-desc">
+                    A private, offline, single-file web app for building a family tree and polaroid-style photo albums. Your data never leaves your computer. No install, no account, no tracking.
+                </p>
+                <div class="app-actions">
+                    <a href="https://tinomakesdev.github.io/familyTree/index.html" target="_blank" class="btn btn-primary" onclick="event.stopPropagation();">
+                        GitHub
+                    </a>
+                    <a href="./family-tree.html" class="btn btn-secondary">
+                        Read Article
+                    </a>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+
             <div style="text-align: center; color: #94a3b8; padding: 20px 0; font-size: 15px;">
                 (More apps coming soon...)
             </div>
