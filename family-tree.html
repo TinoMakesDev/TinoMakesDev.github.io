@@ -1,0 +1,385 @@
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3D6N3Z0RWP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-3D6N3Z0RWP');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree & Album Builder: Private, Offline Genealogy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- SEO Script for Search Engines (Application) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Family Tree & Album Builder",
+      "operatingSystem": "Web",
+      "applicationCategory": "LifestyleApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A private, offline, single-file web app for building a family tree and polaroid-style photo albums. Your data never leaves your computer.",
+      "url": "https://tinomakesdev.github.io/familyTree/"
+    }
+    </script>
+
+    <!-- SEO Script for Search Engines (FAQ) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Family Tree & Album Builder really offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is a single HTML file that runs from your computer. Tree and album data stay in your browser's localStorage, photos stay in a folder you pick, and nothing is uploaded or tracked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account or an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No account and no sign-in. Once the file is downloaded you can open and use it without an internet connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the photo folder work in every browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The optional photo folder uses the File System Access API, which works in desktop Chromium browsers (Chrome, Edge, Opera). Firefox, Safari and mobile browsers can build the tree and album but hide the folder button."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --primary: #0f172a;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .nav {
+            margin-bottom: 40px;
+        }
+        .nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: var(--text-main);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin: 0 0 24px;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 48px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+        }
+
+        p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+        .quick-answer {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 24px;
+            border-radius: 0 12px 12px 0;
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 40px;
+        }
+        ul, ol {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        strong {
+            color: var(--text-main);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        th {
+            background: #f8fafc;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .image-container {
+            margin: 40px 0;
+            text-align: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+        .caption {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .faq-item {
+            margin-bottom: 24px;
+        }
+        .faq-question {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            background-color: var(--primary);
+            color: white;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #1e293b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="nav">
+            <a href="./index.html">← Back to Home</a>
+        </div>
+
+        <h1>
+            <img src="https://tinomakesdev.github.io/familyTree/images/01-tree-canvas.png" alt="Family Tree Icon" style="width: 52px; height: 52px; border-radius: 12px; margin-right: 16px; vertical-align: middle; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; top: -4px; object-fit: cover;">
+            Family Tree & Album Builder
+        </h1>
+
+        <div class="quick-answer">
+            <strong>Quick Answer:</strong> The Family Tree & Album Builder is a private genealogy tool delivered as one self-contained <strong>.html</strong> file. There is no install, no account, and no tracking. You build your tree and polaroid-style photo albums entirely offline. Your data lives in your browser's local storage, photos stay in a folder you choose, and one .txt file backs up and carries the whole project.
+        </div>
+
+        <div class="image-container">
+            <a href="https://tinomakesdev.github.io/familyTree/Family_Tree.html" target="_blank">
+                <img src="https://tinomakesdev.github.io/familyTree/images/01-tree-canvas.png" alt="Family Tree Canvas">
+            </a>
+            <div class="caption">Click to launch the app and start building your tree</div>
+        </div>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; margin-top: 20px;">
+            <a href="https://tinomakesdev.github.io/familyTree/Family_Tree.html" target="_blank" class="btn" style="margin-top: 0;">🚀 Launch the App</a>
+            <a href="https://github.com/TinoMakesDev/familyTree" target="_blank" class="btn" style="margin-top: 0; background-color: transparent; color: var(--text-main); border: 1px solid var(--border);">GitHub Repo</a>
+        </div>
+
+        <p>Because the whole app is a file you own, it behaves less like a subscription website and more like a document. You can keep it on a USB stick, email it to a relative, or open it from a folder on an old laptop. The tree and album data are stored in the browser's <code>localStorage</code>, and photographs are read from a folder you grant access to, so nothing leaves your machine.</p>
+
+        <h2>🌳 What can I do with it?</h2>
+        <ul>
+            <li><strong>Build an unlimited tree.</strong> The canvas expands in any direction and has been tested with more than 500 cards.</li>
+            <li><strong>Connect people by dragging.</strong> In edit mode, grab the handle on a card's right edge and drop it on another card. Valid targets glow green, impossible ones turn red, and a small popup asks whether the two are spouses, parent and child.</li>
+            <li><strong>Add rich details.</strong> Cards hold names, dates, a branch, structured <code>Label: value</code> details, a fact box and simple markdown-style formatting.</li>
+            <li><strong>Organize by branch.</strong> Each family line gets its own name and colour, managed from one dialog.</li>
+            <li><strong>Create album collages.</strong> Add frames, drag photos between them, resize, rotate and caption them, with captions filled automatically from card names where possible.</li>
+            <li><strong>Undo mistakes.</strong> A 40-step history is available with <code>Ctrl+Z</code> (or <code>Cmd+Z</code> on Mac).</li>
+        </ul>
+
+        <div class="image-container">
+            <a href="https://tinomakesdev.github.io/familyTree/images/02-drag-to-connect.png" target="_blank">
+                <img src="https://tinomakesdev.github.io/familyTree/images/02-drag-to-connect.png" alt="Drag to connect">
+            </a>
+        </div>
+
+        <h2>🚀 How do I build my first tree in 5 minutes?</h2>
+        <ol>
+            <li><strong>Open the file.</strong> Save <code>Family_Tree.html</code> anywhere and open it in Chrome, Edge or Opera. Nothing installs.</li>
+            <li><strong>Add the first person.</strong> Click <strong>➕ Add person</strong>. "New Person" is only a placeholder, so start typing a real name, add dates or a note if you like, then click <strong>Save</strong>.</li>
+            <li><strong>Connect them.</strong> Click <strong>✎ Edit</strong>, then drag the round handle on one card onto another. Choose <em>spouses</em>, <em>this person is a parent</em> or <em>this person is a child</em>.</li>
+            <li><strong>Save a backup.</strong> Click <strong>💾 Export project</strong> to download a readable <code>.txt</code> file of everything. Do this often.</li>
+        </ol>
+
+        <h2>🔒 Is it really offline and private?</h2>
+        <p>Yes. The app makes no network requests to store your data and includes no analytics or tracking. Your tree and album are written to <code>localStorage</code> in your own browser profile, auto-saved after each change. Photographs are physical files in a folder you select; the app reads them in place and never uploads them.</p>
+        <p>The honest trade-off is that "offline and private" also means "your responsibility". Browser storage can be cleared by the browser, by cleanup tools or by you, so the <code>.txt</code> project export is the real safety net. Export it regularly and keep a copy somewhere else — a cloud drive, an email to yourself or a USB stick.</p>
+
+        <h2>📷 How do photos work?</h2>
+        <p>You point the app at a folder of family photos using the <strong>File System Access API</strong>. Grant read and write access once and the app remembers the folder across sessions. Originals are never renamed or overwritten; small preview files ending in <code>_thumb_</code> or <code>_album_</code> are generated locally, and re-cropping replaces the preview instead of piling up new files.</p>
+        <p>This folder feature is <strong>desktop Chromium only</strong> — Chrome, Edge and Opera. Firefox, Safari and mobile browsers can still build and edit the tree and album, but the photo folder button is hidden there.</p>
+
+        <div class="image-container">
+            <a href="https://tinomakesdev.github.io/familyTree/images/04-export-image-dialog.png" target="_blank">
+                <img src="https://tinomakesdev.github.io/familyTree/images/04-export-image-dialog.png" alt="Export image dialog">
+            </a>
+        </div>
+
+        <h2>⚖️ Offline single-file app vs cloud services</h2>
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>This single-file app</th>
+                <th>Cloud subscription services</th>
+            </tr>
+            <tr>
+                <td>Cost</td>
+                <td>Free (MIT licence)</td>
+                <td>Monthly or yearly fee</td>
+            </tr>
+            <tr>
+                <td>Privacy</td>
+                <td>High — data stays on your machine</td>
+                <td>Data stored on the vendor's servers</td>
+            </tr>
+            <tr>
+                <td>Accounts</td>
+                <td>Not required</td>
+                <td>Required</td>
+            </tr>
+            <tr>
+                <td>Sync across devices</td>
+                <td>Manual (share .txt + photos)</td>
+                <td>Automatic</td>
+            </tr>
+            <tr>
+                <td>Risk</td>
+                <td>You manage backups</td>
+                <td>Vendor lock-in, price changes</td>
+            </tr>
+        </table>
+
+        <h2>🤝 How do I share the project with relatives?</h2>
+        <p>Share three things together: the <code>Family_Tree.html</code> file, the exported <code>.txt</code> project, and the entire photos folder (originals plus generated previews). Your relative opens the HTML, clicks <strong>📥 Import project</strong>, loads the <code>.txt</code> — the app first shows a summary such as "7 people, 3 parent links, 1 album frame" and asks whether to merge or replace — then connects the same photos folder, and the images reappear instantly.</p>
+
+        <div class="image-container">
+            <a href="https://tinomakesdev.github.io/familyTree/images/05-share-backup.png" target="_blank">
+                <img src="https://tinomakesdev.github.io/familyTree/images/05-share-backup.png" alt="Share and backup">
+            </a>
+        </div>
+
+        <h2>❓ Frequently Asked Questions (FAQ)</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">Is the Family Tree & Album Builder really offline?</div>
+            <p>Yes. It is a single HTML file that runs from your computer. Tree and album data stay in your browser's <code>localStorage</code>, photos stay in a folder you pick, and nothing is uploaded or tracked.</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Do I need an account or an internet connection?</div>
+            <p>No account and no sign-in. Once the file is downloaded you can open and use it without an internet connection.</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">What happens if I clear my browser data?</div>
+            <p><code>localStorage</code> is wiped, so keep regular <code>.txt</code> project backups. You can restore with <strong>Import project</strong>, then reconnect the photo folder.</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Can I export my tree as an image?</div>
+            <p>Yes. Export tree images as PNG, WebP or SVG, and album images as PNG or WebP. You can export the whole tree, the visible area, or a rectangle you drag on the canvas.</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Does it work on a phone?</div>
+            <p>The tree and album can be opened and edited, but photo folder access is desktop Chromium only, so phone use is limited.</p>
+        </div>
+
+        <h2>💎 The Verdict</h2>
+        <p><strong>Family Tree & Album Builder</strong> is a perfect tool for those who value privacy and want to keep their family history truly personal. It trades the convenience of automatic cloud sync for zero cost, absolute privacy, and a portable format that will still work decades from now.</p>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px;">
+            <a href="https://tinomakesdev.github.io/familyTree/Family_Tree.html" target="_blank" class="btn" style="margin-top: 0;">🚀 Launch the App</a>
+            <a href="https://github.com/TinoMakesDev/familyTree" target="_blank" class="btn" style="margin-top: 0; background-color: transparent; color: var(--text-main); border: 1px solid var(--border);">GitHub Repo</a>
+        </div>
+    </div>
+
+</body>
+</html>
